@@ -11,7 +11,9 @@ import Link from 'next/link'
 import { ArrowLeft, GitCompare, Loader2 } from 'lucide-react'
 import { listRecordings } from '@/lib/api'
 
-export default function ComparePage() {
+import { Suspense } from 'react'
+
+function CompareContent() {
   const params  = useSearchParams()
   const router  = useRouter()
 
@@ -175,5 +177,13 @@ export default function ComparePage() {
         )}
       </div>
     </main>
+  )
+}
+
+export default function ComparePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-navy-900 flex items-center justify-center text-cyan-400"><Loader2 className="animate-spin" /></div>}>
+      <CompareContent />
+    </Suspense>
   )
 }
