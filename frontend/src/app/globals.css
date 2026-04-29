@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary:   #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary:  #21262d;
+  --border:       #30363d;
+  --cyan:         #00b4d8;
+  --cyan-dim:     rgba(0,180,216,0.15);
+  --green:        #10b981;
+  --green-dim:    rgba(16,185,129,0.15);
+  --amber:        #f59e0b;
+  --amber-dim:    rgba(245,158,11,0.15);
+  --red:          #f43f5e;
+  --red-dim:      rgba(244,63,94,0.15);
+  --text-primary: #e6edf3;
+  --text-muted:   #8b949e;
+  --text-dim:     #484f58;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #484f58; }
+
+/* ── Glass cards ───────────────────────────────────────── */
+.glass-card {
+  background:    rgba(22, 27, 34, 0.85);
+  border:        1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.glass-card-glow {
+  background:    rgba(22, 27, 34, 0.85);
+  border:        1px solid rgba(0,180,216,0.3);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow:    0 0 20px rgba(0,180,216,0.08);
+}
+
+/* ── Status badges ─────────────────────────────────────── */
+.badge-normal   { @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+.badge-abnormal { @apply bg-rose-500/20 text-rose-400 border border-rose-500/30; }
+.badge-pending  { @apply bg-amber-500/20 text-amber-400 border border-amber-500/30; }
+.badge-error    { @apply bg-gray-500/20 text-gray-400 border border-gray-500/30; }
+
+/* ── Vital cards ───────────────────────────────────────── */
+.vital-card {
+  @apply rounded-xl p-4 border border-navy-600 bg-navy-800;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.vital-card:hover {
+  border-color: rgba(0,180,216,0.4);
+  box-shadow: 0 0 16px rgba(0,180,216,0.06);
+}
+
+/* ── Waveform canvas ───────────────────────────────────── */
+.waveform-canvas {
+  width: 100%;
+  cursor: crosshair;
+}
+
+/* ── Animated ECG line ─────────────────────────────────── */
+@keyframes ecg-draw {
+  0%   { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+.ecg-line {
+  stroke-dasharray: 1000;
+  animation: ecg-draw 2s linear infinite;
+}
+
+/* ── Button variants ───────────────────────────────────── */
+.btn-primary {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-all;
+  background: linear-gradient(135deg, #00b4d8, #0096c7);
+  color: white;
+  border: none;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #38bdf8, #00b4d8);
+  box-shadow: 0 0 20px rgba(0,180,216,0.3);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-all border;
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+.btn-ghost:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-dim);
+}
+
+/* ── Table ─────────────────────────────────────────────── */
+.dhwani-table thead th {
+  @apply text-xs font-semibold uppercase tracking-wider text-gray-500;
+  @apply border-b border-navy-600 pb-2;
+}
+.dhwani-table tbody tr {
+  @apply border-b border-navy-700 transition-colors;
+}
+.dhwani-table tbody tr:hover {
+  background: rgba(0,180,216,0.04);
+}
+
+/* ── Progress bar ──────────────────────────────────────── */
+.prob-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+.prob-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Mode selector ─────────────────────────────────────── */
+.mode-btn {
+  @apply px-3 py-1.5 rounded-lg text-xs font-medium transition-all border;
+  border-color: var(--border);
+  color: var(--text-muted);
+  background: transparent;
+}
+.mode-btn.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-dim);
+}
+.mode-btn:hover:not(.active) {
+  border-color: rgba(0,180,216,0.3);
+  color: rgba(0,180,216,0.7);
+}
+
+/* ── Drop zone ─────────────────────────────────────────── */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+.drop-zone.drag-over {
+  border-color: var(--cyan);
+  background: var(--cyan-dim);
+}
+
+/* ── Tooltip ───────────────────────────────────────────── */
+[data-radix-popper-content-wrapper] {
+  z-index: 9999 !important;
+}

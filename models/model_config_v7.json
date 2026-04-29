@@ -1,0 +1,36 @@
+{
+  "version": "v7_confidence_plus",
+  "input_shape": [
+    96,
+    157,
+    1
+  ],
+  "seed": 42,
+  "sr": 4000,
+  "duration": 5,
+  "n_mels": 96,
+  "hop_length": 128,
+  "n_fft": 512,
+  "fmin": 25,
+  "fmax": 500,
+  "best_threshold": 0.22282828282828282,
+  "low_threshold": 0.21787878787878787,
+  "high_threshold": 0.22777777777777777,
+  "snr_min_db": 6.0,
+  "tta_passes": 5,
+  "roc_auc": 0.9241258486020877,
+  "accuracy": 0.8385093167701864,
+  "macro_f1": 0.7914170040485831,
+  "balanced_accuracy": 0.8562677556818181,
+  "abnormal_recall": 0.8863636363636364,
+  "normal_recall": 0.826171875,
+  "classes": {
+    "0": "Abnormal",
+    "1": "Normal"
+  },
+  "labels": {
+    "below_low_threshold": "ABNORMAL",
+    "in_uncertain_band": "UNCERTAIN",
+    "above_high_threshold": "NORMAL"
+  }
+}

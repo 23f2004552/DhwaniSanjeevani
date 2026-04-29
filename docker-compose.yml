@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  # ── FastAPI Backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./samples:/app/samples
+      - ./backend/cache:/app/backend/cache
+      - dhwani_db:/app/db
+    environment:
+      - RECORDINGS_DIR=/app/samples
+      - DATABASE_URL=sqlite+aiosqlite:////app/db/dhwani.db
+      - MODEL_PATH=/app/models/dhwani_v7.keras
+      - MODEL_CONFIG=/app/models/model_config_v7.json
+      - FRONTEND_ORIGIN=http://localhost:3000
+      - POLL_INTERVAL=5
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Next.js Frontend ─────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  dhwani_db:
